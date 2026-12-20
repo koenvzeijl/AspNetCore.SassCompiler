@@ -1,9 +1,9 @@
-﻿body {
+﻿@use 'subdir/file';
+
+body {
     background-color: black;
 
     a {
         background-color: aliceblue;
     }
 }
-
-@import 'subdir/file';

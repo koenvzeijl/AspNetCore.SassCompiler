@@ -1,7 +1,7 @@
 # AspNetCore.SassCompiler
 [![NuGet Version](https://img.shields.io/nuget/v/AspNetCore.SassCompiler.svg?style=flat)](https://www.nuget.org/packages/AspNetCore.SassCompiler/)
 
-Sass Compiler Library for .NET 6 and above, without node.
+Sass Compiler Library for .NET 8 and above, without node.
 
 ## Installation
 The installation of this package is quite simple, you can install this package using NuGet with the following command:
@@ -95,19 +95,24 @@ You can also adjust the default configuration in the appsettings.json or sasscom
 
 
 ## Sass watcher
-To use the Sass watcher in your project, you must add the following code to your startup.cs:
+To use the Sass watcher in your project, you must add the following code to your Program.cs:
 ```csharp
-public void ConfigureServices(IServiceCollection services) 
-{
-  
-#if DEBUG
-  services.AddSassCompiler();
-#endif
+var builder = WebApplication.CreateBuilder(args);
 
-}
+#if DEBUG
+builder.Services.AddSassCompiler();
+#endif
 ```
 
 We recommend adding the `#if DEBUG` statement to only use a watcher during debug mode.
+
+The watcher recompiles your .scss files to .css as soon as you save them. For your global styles (e.g. `Styles` to `wwwroot/css`)
+this is all you need, a refresh in the browser shows the changes.
+
+Scoped css (e.g. `Counter.razor.scss` or `Index.cshtml.scss`) is different. The watcher updates the `.razor.css`/`.cshtml.css` file,
+but ASP.NET Core bundles all scoped css into `{ProjectName}.styles.css` during the build. When running with `dotnet run`,
+changes to scoped css only show up after the next build. Run your application with `dotnet watch` to get these changes
+in the browser without rebuilding, it picks up the updated .css files and hot reloads the scoped css.
 
 **Note:** The Sass watcher is currently not supported inside of a docker container. This should
 only be an issue when you're developing inside of a docker container, running the published
