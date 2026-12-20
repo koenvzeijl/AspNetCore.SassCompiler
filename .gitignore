@@ -1,6 +1,8 @@
-Samples/*/wwwroot/**/*.css
 Samples/**/*.razor.css
-Samples/**/*.css.map
+Samples/**/*.razor.css.map
+Samples/AspNetCore.SassCompiler.Sample/wwwroot/css/site_sass.css
+Samples/AspNetCore.SassCompiler.Sample/wwwroot/css/site_sass.css.map
+Samples/AspNetCore.SassCompiler.Sample/wwwroot/lib/css/
 
 
 ## Ignore Visual Studio temporary files, build results, and

@@ -3,7 +3,7 @@
   "Source": "Styles",
   "Target": "wwwroot/css",
   "GenerateScopedCss": true,
-  "ScopedCssFolders": ["Shared", "Pages"],
+  "ScopedCssFolders": ["Layout", "Pages"],
 
   "Configurations": {
     "Release": {
